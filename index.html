@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="LearnSmart AI - a personalized learning assistant demo." />
+  <title>LearnSmart AI | Personalized Learning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">L</span><span>LearnSmart<span class="brand-ai"> AI</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav>
+        <a class="nav-link active" href="#overview"><span>▦</span> Overview</a>
+        <a class="nav-link" href="#learn"><span>▤</span> My learning</a>
+        <a class="nav-link" href="#quiz"><span>✓</span> Practice quiz</a>
+        <a class="nav-link" href="#progress"><span>↗</span> Progress</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><strong>Keep learning!</strong><p>Small steps every day lead to big results.</p></div>
+        <div class="profile"><div class="avatar">S</div><div><strong>Student</strong><small>Learning account</small></div><span class="dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> Overview</div>
+        <div class="top-actions"><span class="date-label" id="todayDate"></span><button class="icon-btn" aria-label="Notifications">♧</button></div>
+      </header>
+
+      <section class="welcome-row" id="overview">
+        <div><p class="eyebrow">YOUR PERSONAL LEARNING SPACE</p><h1>Good to see you, Student <span>✦</span></h1><p class="muted">A little progress each day adds up to big results. Let's keep going.</p></div>
+        <div class="streak"><span>🔥</span><div><strong>3 day streak</strong><small>You're building a habit!</small></div></div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Learning time</span><span class="stat-icon purple">◷</span></div><strong>4.5 <small>hrs</small></strong><p class="positive">↑ 12% <span>this week</span></p></article>
+        <article class="stat-card"><div class="stat-top"><span>Topics completed</span><span class="stat-icon blue">▤</span></div><strong id="topicsCount">12</strong><p class="positive">↑ 3 <span>this week</span></p></article>
+        <article class="stat-card"><div class="stat-top"><span>Average score</span><span class="stat-icon green">◎</span></div><strong id="averageScore">78<small>%</small></strong><p class="positive">↑ 5% <span>this week</span></p></article>
+        <article class="stat-card"><div class="stat-top"><span>Needs attention</span><span class="stat-icon orange">⚑</span></div><strong id="weakCount">2</strong><p class="attention">Topics to revisit</p></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel performance-panel" id="progress">
+          <div class="panel-heading"><div><h2>Learning performance</h2><p class="muted">Your understanding by topic</p></div><span class="pill">This month ▾</span></div>
+          <div class="performance-list" id="performanceList">
+            <div class="performance-item"><div class="topic-line"><strong>Python basics</strong><span>90%</span></div><div class="progress-track"><div class="progress-fill green-fill" style="width:90%"></div></div><small class="status good">Strong understanding</small></div>
+            <div class="performance-item"><div class="topic-line"><strong>Functions</strong><span>70%</span></div><div class="progress-track"><div class="progress-fill blue-fill" style="width:70%"></div></div><small class="status average">Making progress</small></div>
+            <div class="performance-item"><div class="topic-line"><strong>Loops</strong><span>45%</span></div><div class="progress-track"><div class="progress-fill orange-fill" style="width:45%"></div></div><small class="status needs">Needs more practice</small></div>
+            <div class="performance-item"><div class="topic-line"><strong>Conditional statements</strong><span>82%</span></div><div class="progress-track"><div class="progress-fill green-fill" style="width:82%"></div></div><small class="status good">Strong understanding</small></div>
+          </div>
+        </article>
+
+        <article class="panel recommendation-panel" id="learn">
+          <div class="panel-heading"><div><h2>Recommended for you</h2><p class="muted">Based on your practice activity</p></div><span class="sparkle">✦</span></div>
+          <div class="recommendation-feature"><div class="rec-art">⟨/⟩</div><div><span class="tag">FOCUS TOPIC</span><h3>Mastering Python loops</h3><p>Review the basics, then try a short practice set.</p></div></div>
+          <div class="rec-meta"><span>◷ 15 min</span><span>• Beginner</span><span>• 5 lessons</span></div>
+          <button class="primary-btn full-btn" id="startLearning">Start learning <span>→</span></button>
+        </article>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="panel quiz-panel" id="quiz">
+          <div class="panel-heading"><div><h2>Quick knowledge check</h2><p class="muted">Try a sample question and see your feedback.</p></div><span class="tag">PYTHON</span></div>
+          <div class="question-count">QUESTION 1 OF 1</div>
+          <h3 class="question">Which loop is commonly used when you know how many times you want to repeat an action?</h3>
+          <div class="answers" id="answers">
+            <button class="answer-option" data-answer="while">A. while loop</button>
+            <button class="answer-option" data-answer="for">B. for loop</button>
+            <button class="answer-option" data-answer="if">C. if statement</button>
+          </div>
+          <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+          <button class="text-btn" id="resetQuiz">Reset question ↻</button>
+        </article>
+        <article class="panel activity-panel">
+          <div class="panel-heading"><div><h2>Recent activity</h2><p class="muted">Your latest learning sessions</p></div><a href="#progress" class="small-link">View all</a></div>
+          <div class="activity-row"><span class="activity-icon purple">✓</span><div><strong>Python basics quiz</strong><small>Today · 10 questions</small></div><b class="score">90%</b></div>
+          <div class="activity-row"><span class="activity-icon blue">▤</span><div><strong>Functions lesson</strong><small>Yesterday · 12 minutes</small></div><b class="score">Completed</b></div>
+          <div class="activity-row"><span class="activity-icon orange">↻</span><div><strong>Loops practice</strong><small>Yesterday · 5 questions</small></div><b class="score low-score">45%</b></div>
+        </article>
+      </section>
+      <footer>LearnSmart AI <span>•</span> A student project prototype supporting SDG 4: Quality Education.</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
