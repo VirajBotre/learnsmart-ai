@@ -1,94 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="LearnSmart AI - a personalized learning assistant demo." />
-  <title>LearnSmart AI | Personalized Learning</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LearnSmart AI — a student-first learning, quiz and coding practice platform supporting SDG 4.">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>LearnSmart AI | Learn without limits</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#"><span class="brand-mark">L</span><span>LearnSmart<span class="brand-ai"> AI</span></span></a>
-      <div class="side-label">WORKSPACE</div>
-      <nav>
-        <a class="nav-link active" href="#overview"><span>▦</span> Overview</a>
-        <a class="nav-link" href="#learn"><span>▤</span> My learning</a>
-        <a class="nav-link" href="#quiz"><span>✓</span> Practice quiz</a>
-        <a class="nav-link" href="#progress"><span>↗</span> Progress</a>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="help-card"><div class="help-icon">✦</div><strong>Keep learning!</strong><p>Small steps every day lead to big results.</p></div>
-        <div class="profile"><div class="avatar">S</div><div><strong>Student</strong><small>Learning account</small></div><span class="dots">•••</span></div>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#overview"><span class="brand-mark">L</span><span>LearnSmart<span class="brand-ai"> AI</span></span></a>
+    <div class="side-label">LEARNING SPACE</div>
+    <nav id="mainNav">
+      <a class="nav-link active" href="#overview" data-section="overview"><span>⌂</span> Overview</a>
+      <a class="nav-link" href="#subjects" data-section="subjects"><span>▤</span> Explore subjects</a>
+      <a class="nav-link" href="#coding" data-section="coding"><span>⌘</span> Code lab</a>
+      <a class="nav-link" href="#quiz" data-section="quiz"><span>✓</span> Quizzes</a>
+      <a class="nav-link" href="#assistant" data-section="assistant"><span>✦</span> AI study buddy</a>
+      <a class="nav-link" href="#progress" data-section="progress"><span>↗</span> My progress</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="help-card"><div class="help-icon">✦</div><strong>Keep your momentum</strong><p>Learn a little every day. Your future self will thank you.</p></div>
+      <div class="profile"><div class="avatar" id="profileAvatar">G</div><div class="profile-copy"><strong id="profileName">Guest learner</strong><small id="profileStatus">Demo account</small></div><button class="dots" id="accountBtn" aria-label="Account options">•••</button></div>
+    </div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+      <div class="breadcrumb">LearnSmart <span>/</span> <b id="breadcrumbTitle">Overview</b></div>
+      <div class="top-actions"><span class="date-label" id="todayDate"></span><button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">☾</button><button class="outline-btn" id="authButton">Sign in</button></div>
+    </header>
+    <section class="page-section" id="overview">
+      <div class="welcome-row"><div><p class="eyebrow">YOUR PERSONAL LEARNING SPACE</p><h1 id="welcomeTitle">Learn something great today <span>✦</span></h1><p class="muted">Build skills, test your knowledge and make progress at your own pace.</p></div><div class="streak"><span>🔥</span><div><strong id="streakValue">Your learning journey</strong><small>One lesson at a time</small></div></div></div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Quizzes attempted</span><span class="stat-icon purple">✓</span></div><strong id="quizCount">0</strong><p class="positive">Keep practising</p></article>
+        <article class="stat-card"><div class="stat-top"><span>Average score</span><span class="stat-icon blue">◎</span></div><strong id="averageScore">—<small>%</small></strong><p class="positive">Across your attempts</p></article>
+        <article class="stat-card"><div class="stat-top"><span>Subjects available</span><span class="stat-icon green">▤</span></div><strong id="subjectCount">8</strong><p class="positive">Explore and learn</p></article>
+        <article class="stat-card"><div class="stat-top"><span>Coding languages</span><span class="stat-icon orange">⌘</span></div><strong>5</strong><p class="attention">Practise by doing</p></article>
       </div>
-    </aside>
-
-    <main class="main-content">
-      <header class="topbar">
-        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
-        <div class="breadcrumb">Workspace <span>/</span> Overview</div>
-        <div class="top-actions"><span class="date-label" id="todayDate"></span><button class="icon-btn" aria-label="Notifications">♧</button></div>
-      </header>
-
-      <section class="welcome-row" id="overview">
-        <div><p class="eyebrow">YOUR PERSONAL LEARNING SPACE</p><h1>Good to see you, Student <span>✦</span></h1><p class="muted">A little progress each day adds up to big results. Let's keep going.</p></div>
-        <div class="streak"><span>🔥</span><div><strong>3 day streak</strong><small>You're building a habit!</small></div></div>
-      </section>
-
-      <section class="stats-grid">
-        <article class="stat-card"><div class="stat-top"><span>Learning time</span><span class="stat-icon purple">◷</span></div><strong>4.5 <small>hrs</small></strong><p class="positive">↑ 12% <span>this week</span></p></article>
-        <article class="stat-card"><div class="stat-top"><span>Topics completed</span><span class="stat-icon blue">▤</span></div><strong id="topicsCount">12</strong><p class="positive">↑ 3 <span>this week</span></p></article>
-        <article class="stat-card"><div class="stat-top"><span>Average score</span><span class="stat-icon green">◎</span></div><strong id="averageScore">78<small>%</small></strong><p class="positive">↑ 5% <span>this week</span></p></article>
-        <article class="stat-card"><div class="stat-top"><span>Needs attention</span><span class="stat-icon orange">⚑</span></div><strong id="weakCount">2</strong><p class="attention">Topics to revisit</p></article>
-      </section>
-
-      <section class="content-grid">
-        <article class="panel performance-panel" id="progress">
-          <div class="panel-heading"><div><h2>Learning performance</h2><p class="muted">Your understanding by topic</p></div><span class="pill">This month ▾</span></div>
-          <div class="performance-list" id="performanceList">
-            <div class="performance-item"><div class="topic-line"><strong>Python basics</strong><span>90%</span></div><div class="progress-track"><div class="progress-fill green-fill" style="width:90%"></div></div><small class="status good">Strong understanding</small></div>
-            <div class="performance-item"><div class="topic-line"><strong>Functions</strong><span>70%</span></div><div class="progress-track"><div class="progress-fill blue-fill" style="width:70%"></div></div><small class="status average">Making progress</small></div>
-            <div class="performance-item"><div class="topic-line"><strong>Loops</strong><span>45%</span></div><div class="progress-track"><div class="progress-fill orange-fill" style="width:45%"></div></div><small class="status needs">Needs more practice</small></div>
-            <div class="performance-item"><div class="topic-line"><strong>Conditional statements</strong><span>82%</span></div><div class="progress-track"><div class="progress-fill green-fill" style="width:82%"></div></div><small class="status good">Strong understanding</small></div>
-          </div>
-        </article>
-
-        <article class="panel recommendation-panel" id="learn">
-          <div class="panel-heading"><div><h2>Recommended for you</h2><p class="muted">Based on your practice activity</p></div><span class="sparkle">✦</span></div>
-          <div class="recommendation-feature"><div class="rec-art">⟨/⟩</div><div><span class="tag">FOCUS TOPIC</span><h3>Mastering Python loops</h3><p>Review the basics, then try a short practice set.</p></div></div>
-          <div class="rec-meta"><span>◷ 15 min</span><span>• Beginner</span><span>• 5 lessons</span></div>
-          <button class="primary-btn full-btn" id="startLearning">Start learning <span>→</span></button>
-        </article>
-      </section>
-
-      <section class="bottom-grid">
-        <article class="panel quiz-panel" id="quiz">
-          <div class="panel-heading"><div><h2>Quick knowledge check</h2><p class="muted">Try a sample question and see your feedback.</p></div><span class="tag">PYTHON</span></div>
-          <div class="question-count">QUESTION 1 OF 1</div>
-          <h3 class="question">Which loop is commonly used when you know how many times you want to repeat an action?</h3>
-          <div class="answers" id="answers">
-            <button class="answer-option" data-answer="while">A. while loop</button>
-            <button class="answer-option" data-answer="for">B. for loop</button>
-            <button class="answer-option" data-answer="if">C. if statement</button>
-          </div>
-          <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
-          <button class="text-btn" id="resetQuiz">Reset question ↻</button>
-        </article>
-        <article class="panel activity-panel">
-          <div class="panel-heading"><div><h2>Recent activity</h2><p class="muted">Your latest learning sessions</p></div><a href="#progress" class="small-link">View all</a></div>
-          <div class="activity-row"><span class="activity-icon purple">✓</span><div><strong>Python basics quiz</strong><small>Today · 10 questions</small></div><b class="score">90%</b></div>
-          <div class="activity-row"><span class="activity-icon blue">▤</span><div><strong>Functions lesson</strong><small>Yesterday · 12 minutes</small></div><b class="score">Completed</b></div>
-          <div class="activity-row"><span class="activity-icon orange">↻</span><div><strong>Loops practice</strong><small>Yesterday · 5 questions</small></div><b class="score low-score">45%</b></div>
-        </article>
-      </section>
-      <footer>LearnSmart AI <span>•</span> A student project prototype supporting SDG 4: Quality Education.</footer>
-    </main>
-  </div>
-  <div class="toast" id="toast" role="status"></div>
-  <script src="script.js"></script>
-</body>
-</html>
+      <div class="content-grid">
+        <article class="panel"><div class="panel-heading"><div><h2>Pick up where you left off</h2><p class="muted">Explore a subject and start with the basics.</p></div><a class="small-link" href="#subjects">All subjects →</a></div><div class="featured-subject"><div class="subject-icon purple-bg">🐍</div><div class="featured-copy"><span class="tag">POPULAR STARTING POINT</span><h3>Python programming</h3><p>Learn variables, conditions, loops and functions with examples.</p><button class="primary-btn" data-subject="Python Programming">Explore Python →</button></div></div></article>
+        <article class="panel"><div class="panel-heading"><div><h2>Your learning snapshot</h2><p class="muted">A quick view of your quiz activity.</p></div><span class="sparkle">✦</span></div><div id="overviewProgress" class="empty-state compact">Complete a quiz to see your learning progress here.</div></article>
+      </div>
+      <div class="quick-links"><a href="#coding"><span>⌘</span><div><b>Open Code Lab</b><small>Write and run JavaScript</small></div><i>→</i></a><a href="#quiz"><span>✓</span><div><b>Take a quick quiz</b><small>Check what you know</small></div><i>→</i></a><a href="#assistant"><span>✦</span><div><b>Ask Study Buddy</b><small>Get help with a concept</small></div><i>→</i></a></div>
+    </section>
+    <section class="page-section" id="subjects">
+      <div class="section-intro"><p class="eyebrow">LEARN AT YOUR OWN PACE</p><h1>Explore subjects</h1><p class="muted">Choose a subject to see its learning topics and practise with a quiz.</p></div>
+      <div class="toolbar"><input id="subjectSearch" type="search" placeholder="Search subjects or topics…" aria-label="Search subjects"><select id="levelFilter" aria-label="Filter by level"><option value="all">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+      <div class="subject-grid" id="subjectGrid"></div>
+      <article class="panel subject-detail hidden" id="subjectDetail"><div class="panel-heading"><div><span class="tag">SUBJECT GUIDE</span><h2 id="detailTitle">Subject</h2><p class="muted" id="detailDescription"></p></div><button class="close-btn" id="closeSubject">✕</button></div><div id="topicList" class="topic-list"></div><button class="primary-btn" id="subjectQuizBtn">Practise this subject →</button></article>
+    </section>
+    <section class="page-section" id="coding">
+      <div class="section-intro"><p class="eyebrow">LEARN BY BUILDING</p><h1>Code Lab</h1><p class="muted">Experiment with code in your browser. Your work stays on this device.</p></div>
+      <div class="coding-layout">
+        <article class="panel editor-panel"><div class="editor-toolbar"><div><span class="live-dot"></span><b>Code editor</b></div><select id="languageSelect" aria-label="Programming language"><option value="javascript">JavaScript</option><option value="python" disabled>Python · Connect a runner</option><option value="java" disabled>Java · Connect a runner</option><option value="cpp" disabled>C++ · Connect a runner</option><option value="c" disabled>C · Connect a runner</option></select></div><div class="editor-label"><span>main.js</span><button class="text-btn" id="resetCode">Reset example ↻</button></div><textarea id="codeEditor" spellcheck="false" aria-label="Code editor">const name = "Learner";
+console.log("Hello, " + name + "!");
+console.log("Welcome to LearnSmart AI.");</textarea><div class="editor-actions"><span class="muted tiny">JavaScript runs in a restricted browser sandbox.</span><button class="primary-btn" id="runCode">▶ Run code</button></div></article>
+        <article class="panel output-panel"><div class="panel-heading"><div><h2>Output</h2><p class="muted">Results from your program</p></div><button class="text-btn" id="clearOutput">Clear</button></div><pre id="codeOutput" class="code-output">Your output will appear here…</pre><div class="challenge-card"><span class="tag">TRY THIS</span><b>Mini challenge</b><p>Change the name variable in the editor and run the code again.</p></div></article>
+      </div>
+      <p class="notice">For Python, Java, C and C++ execution, connect a trusted code runner such as Judge0 through a secure server-side API. Never expose runner credentials in browser JavaScript.</p>
+    </section>
+    <section class="page-section" id="quiz">
+      <div class="section-intro"><p class="eyebrow">TEST YOUR UNDERSTANDING</p><h1>Practice quizzes</h1><p class="muted">Choose a subject and difficulty. Get instant feedback and explanations.</p></div>
+      <div class="quiz-config panel"><label>Subject<select id="quizSubject"></select></label><label>Difficulty<select id="quizDifficulty"><option value="all">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label><label>Questions<select id="questionLimit"><option value="5">5 questions</option><option value="10">10 questions</option></select></label><button class="primary-btn" id="beginQuiz">Start quiz →</button></div>
+      <div class="quiz-workspace panel hidden" id="quizWorkspace"><div class="quiz-progress-line"><span id="quizProgressText">Question 1</span><span id="quizProgressPct">0%</span></div><div class="progress-track"><div class="progress-fill blue-fill" id="quizProgressBar" style="width:0%"></div></div><div class="question-meta" id="questionMeta"></div><h2 id="quizQuestion">Question</h2><div class="quiz-options" id="quizOptions"></div><div class="answer-explanation hidden" id="answerExplanation"></div><div class="quiz-footer"><span class="muted tiny" id="answerHint">Select one answer.</span><button class="primary-btn" id="nextQuestion" disabled>Check answer</button></div></div>
+      <div class="quiz-result panel hidden" id="quizResult"><div class="result-icon">🏆</div><p class="eyebrow">QUIZ COMPLETED</p><h2 id="resultTitle">Well done!</h2><div class="result-score" id="resultScore">0%</div><p class="muted" id="resultSummary"></p><button class="primary-btn" id="retryQuiz">Try another quiz ↻</button></div>
+    </section>
+    <section class="page-section" id="assistant">
+      <div class="section-intro"><p class="eyebrow">YOUR LEARNING COMPANION</p><h1>AI Study Buddy</h1><p class="muted">Ask a question, request a simple explanation or get ideas for what to study next.</p></div>
+      <div class="assistant-layout panel"><div class="assistant-heading"><div class="assistant-avatar">✦</div><div><h2>Study Buddy</h2><p class="muted">Prototype learning helper · sample responses</p></div><span class="online-label">● Ready</span></div><div class="chat-messages" id="chatMessages"><div class="chat-bubble bot">Hi! I'm your Study Buddy demo. Ask me about programming, AI, databases, web development or study planning. I can give basic sample explanations.</div></div><div class="suggestion-chips"><button data-prompt="Explain machine learning in simple words">Explain machine learning</button><button data-prompt="What is a database?">What is a database?</button><button data-prompt="Give me a study plan for today">Make a study plan</button></div><form id="chatForm" class="chat-form"><input id="chatInput" placeholder="Ask a learning question…" autocomplete="off" required><button class="primary-btn" type="submit">Send ↑</button></form></div>
+      <p class="notice">This starter includes a rule-based demo assistant, not a live AI model. To enable real AI answers, connect an AI API through a serverless backend and keep the API key on the server.</p>
+    </section>
+    <section class="page-section" id="progress">
+      <div class="section-intro"><p class="eyebrow">YOUR LEARNING JOURNEY</p><h1>My progress</h1><p class="muted">Review your quiz attempts and celebrate steady improvement.</p></div>
+      <div class="stats-grid progress-stats"><article class="stat-card"><div class="stat-top">Attempts</div><strong id="progressAttempts">0</strong><p class="muted">Quizzes completed</p></article><article class="stat-card"><div class="stat-top">Best score</div><strong id="bestScore">—</strong><p class="muted">Your personal best</p></article><article class="stat-card"><div class="stat-top">Questions correct</div><strong id="correctTotal">0</strong><p class="muted">Across all attempts</p></article><article class="stat-card"><div class="stat-top">Subjects practised</div><strong id="practisedSubjects">0</strong><p class="muted">Unique subjects</p></article></div>
+      <article class="panel"><div class="panel-heading"><div><h2>Quiz history</h2><p class="muted">Stored locally in this browser.</p></div><button class="text-btn" id="clearHistory">Clear history</button></div><div id="historyList" class="history-list empty-state">No quizzes completed yet. Start a quiz to see your results.</div></article>
+    </section>
+    <footer>LearnSmart AI <span>•</span> A student project prototype supporting SDG 4: Quality Education.</footer>
+  </main>
+</div>
+<div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="modal"><button class="close-btn modal-close" id="closeAuth" aria-label="Close">✕</button><div class="brand modal-brand"><span class="brand-mark">L</span><span>LearnSmart<span class="brand-ai"> AI</span></span></div><p class="eyebrow">YOUR LEARNING ACCOUNT</p><h2 id="authTitle">Welcome back</h2><p class="muted" id="authSubtitle">Sign in to personalise your learning space.</p><form id="authForm"><label id="nameField" class="hidden">Your name<input id="authName" placeholder="Enter your name"></label><label>Email address<input id="authEmail" type="email" placeholder="you@example.com" required></label><label>Password<input id="authPassword" type="password" minlength="6" placeholder="At least 6 characters" required></label><p class="form-error" id="authError"></p><button class="primary-btn full-btn" id="authSubmit" type="submit">Sign in</button></form><p class="switch-auth" id="switchAuthText">New to LearnSmart AI? <button id="switchAuth" type="button">Create an account</button></p><p class="tiny muted security-note">Demo only: account details are stored in this browser. Do not use a real password. Add Supabase Auth before public production use.</p></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body></html>
